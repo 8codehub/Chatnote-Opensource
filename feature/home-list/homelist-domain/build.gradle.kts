@@ -34,6 +34,7 @@ android {
 }
 
 dependencies {
+    testImplementation(libs.junit)
     ksp(libs.hilt.compiler)
     ksp(libs.hilt.android.compiler)
     implementation(libs.androidx.core.ktx)
