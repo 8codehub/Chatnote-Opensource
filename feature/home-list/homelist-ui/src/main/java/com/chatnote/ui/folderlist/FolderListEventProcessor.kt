@@ -18,7 +18,6 @@ import com.chatnote.ui.folderlist.FolderListContract.FolderListEvent
 import com.chatnote.ui.folderlist.FolderListContract.FolderListOneTimeEvent
 import com.chatnote.ui.folderlist.FolderListContract.FolderListOneTimeEvent.ShowOnboarding
 import com.chatnote.ui.folderlist.FolderListContract.FolderListState
-import com.chatnote.ui.folderlist.FolderListContract.MutableFolderListState
 import com.chatnote.ui.model.UiFolder
 import com.google.android.play.core.review.ReviewManager
 import kotlinx.coroutines.flow.catch
@@ -40,7 +39,7 @@ class FolderListStatefulEventHandler @Inject constructor(
     private val initializeDefaultFolders: InitializeDefaultFoldersUseCase,
     private val folderToUiFolder: Mapper<Folder, UiFolder>,
     private val mapperResultErrorToErrorId: Mapper<Throwable?, Int>,
-) : StatefulEventHandler<FolderListEvent, FolderListOneTimeEvent, FolderListState, MutableFolderListState>(
+) : StatefulEventHandler<FolderListEvent, FolderListOneTimeEvent, FolderListState>(
     FolderListState()
 ) {
 
@@ -113,7 +112,7 @@ class FolderListStatefulEventHandler @Inject constructor(
     private suspend fun onLoadFoldersEvent() {
         getFolders()
             .onStart {
-                updateUiState { isLoading = true }
+                mutateState { copy(isLoading = true) }
             }
             .onEach { folders -> processFolders(folders) }
             .catch { handleLoadingError() }
@@ -141,17 +140,17 @@ class FolderListStatefulEventHandler @Inject constructor(
     }
 
     private fun updateUiWithFolders(folders: List<Folder>) {
-        updateUiState {
-            isLoading = false
-            this.folders = folderToUiFolder.mapList(folders)
-            foldersCount = folders.size
+        mutateState {
+            copy(
+                isLoading = false,
+                folders = folderToUiFolder.mapList(folders),
+                foldersCount = folders.size
+            )
         }
     }
 
     private fun handleLoadingError() {
         FolderListOneTimeEvent.FailedOperation(error = R.string.error_failed_to_load_folders)
-        updateUiState {
-            isLoading = false
-        }
+        mutateState { copy(isLoading = false) }
     }
 }

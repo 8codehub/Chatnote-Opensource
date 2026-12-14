@@ -5,11 +5,9 @@ import com.chatnote.directnotesui.DirectNotesStatefulEventHandler
 import com.chatnote.directnotesui.directnoteslist.DirectNotesContract.DirectNotesEvent
 import com.chatnote.directnotesui.directnoteslist.DirectNotesContract.DirectNotesOneTimeEvent
 import com.chatnote.directnotesui.directnoteslist.DirectNotesContract.DirectNotesState
-import com.chatnote.directnotesui.directnoteslist.DirectNotesContract.MutableDirectNotesState
 import com.chatnote.directnotesui.editnote.EditNoteContract.EditNoteEvent
 import com.chatnote.directnotesui.editnote.EditNoteContract.EditNoteOneTimeEvent
 import com.chatnote.directnotesui.editnote.EditNoteContract.EditNoteState
-import com.chatnote.directnotesui.editnote.EditNoteContract.MutableEditNoteState
 import com.chatnote.directnotesui.editnote.EditNoteStatefulEventHandler
 import dagger.Binds
 import dagger.Module
@@ -26,8 +24,7 @@ internal abstract class DirectNotesViewModelScopeModule {
     ): StatefulEventHandler<
             DirectNotesEvent,
             DirectNotesOneTimeEvent,
-            DirectNotesState,
-            MutableDirectNotesState
+            DirectNotesState
             >
 
     @Binds
@@ -36,7 +33,6 @@ internal abstract class DirectNotesViewModelScopeModule {
     ): StatefulEventHandler<
             EditNoteEvent,
             EditNoteOneTimeEvent,
-            EditNoteState,
-            MutableEditNoteState
+            EditNoteState
             >
 }

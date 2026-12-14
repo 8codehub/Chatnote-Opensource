@@ -9,7 +9,6 @@ import com.chatnote.ui.folderlist.FolderListContract.FolderListEvent
 import com.chatnote.ui.folderlist.FolderListContract.FolderListEvent.GeneralError
 import com.chatnote.ui.folderlist.FolderListContract.FolderListOneTimeEvent
 import com.chatnote.ui.folderlist.FolderListContract.FolderListState
-import com.chatnote.ui.folderlist.FolderListContract.MutableFolderListState
 import com.chatnote.ui.util.DefaultFoldersProvider
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
@@ -22,15 +21,13 @@ class FolderListViewModel @Inject constructor(
     folderListStatefulEventHandler: StatefulEventHandler<
             FolderListEvent,
             FolderListOneTimeEvent,
-            FolderListState,
-            MutableFolderListState
+            FolderListState
             >
-) : EventDrivenViewModel<FolderListState, MutableFolderListState, FolderListEvent, FolderListOneTimeEvent,
+) : EventDrivenViewModel<FolderListState, FolderListEvent, FolderListOneTimeEvent,
         StatefulEventHandler<
                 FolderListEvent,
                 FolderListOneTimeEvent,
-                FolderListState,
-                MutableFolderListState
+                FolderListState
                 >
         >(statefulEventHandler = folderListStatefulEventHandler, ioDispatcher = dispatcher) {
 

@@ -8,7 +8,6 @@ import com.chatnote.coreui.arch.StatefulEventHandler
 import com.chatnote.directnotesui.directnoteslist.DirectNotesContract.DirectNotesEvent
 import com.chatnote.directnotesui.directnoteslist.DirectNotesContract.DirectNotesOneTimeEvent
 import com.chatnote.directnotesui.directnoteslist.DirectNotesContract.DirectNotesState
-import com.chatnote.directnotesui.directnoteslist.DirectNotesContract.MutableDirectNotesState
 import com.chatnote.directnotesui.model.UiNote
 import com.chatnote.directnotesui.model.UiNoteInteraction
 import com.chatnote.navigation.NavigationRoute
@@ -23,19 +22,16 @@ class DirectNotesViewModel @Inject constructor(
     statefulEventHandler: StatefulEventHandler<
             DirectNotesEvent,
             DirectNotesOneTimeEvent,
-            DirectNotesState,
-            MutableDirectNotesState
+            DirectNotesState
             >
 ) : EventDrivenViewModel<
         DirectNotesState,
-        MutableDirectNotesState,
         DirectNotesEvent,
         DirectNotesOneTimeEvent,
         StatefulEventHandler<
                 DirectNotesEvent,
                 DirectNotesOneTimeEvent,
-                DirectNotesState,
-                MutableDirectNotesState
+                DirectNotesState
                 >
         >(statefulEventHandler = statefulEventHandler, ioDispatcher = dispatcher) {
 

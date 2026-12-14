@@ -9,7 +9,6 @@ import com.chatnote.directnotesdomain.model.Note
 import com.chatnote.directnotesui.editnote.EditNoteContract.EditNoteEvent
 import com.chatnote.directnotesui.editnote.EditNoteContract.EditNoteOneTimeEvent
 import com.chatnote.directnotesui.editnote.EditNoteContract.EditNoteState
-import com.chatnote.directnotesui.editnote.EditNoteContract.MutableEditNoteState
 import com.chatnote.navigation.NavigationRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
@@ -22,19 +21,16 @@ class EditNoteViewModel @Inject constructor(
     editNoteStatefulEventHandler: StatefulEventHandler<
             EditNoteEvent,
             EditNoteOneTimeEvent,
-            EditNoteState,
-            MutableEditNoteState
+            EditNoteState
             >
 ) : EventDrivenViewModel<
         EditNoteState,
-        MutableEditNoteState,
         EditNoteEvent,
         EditNoteOneTimeEvent,
         StatefulEventHandler<
                 EditNoteEvent,
                 EditNoteOneTimeEvent,
-                EditNoteState,
-                MutableEditNoteState
+                EditNoteState
                 >
         >(statefulEventHandler = editNoteStatefulEventHandler, ioDispatcher = dispatcher) {
 

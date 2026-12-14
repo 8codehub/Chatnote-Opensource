@@ -12,11 +12,10 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 abstract class EventDrivenViewModel<
-        S : ConvertibleState<S, M>,
-        M : MutableConvertibleState<S>,
+        S : UiState,
         E : UiEvent,
         O : UiOneTimeEvent,
-        H : StatefulEventHandler<E, O, S, M>
+        H : StatefulEventHandler<E, O, S>
         >(
     private val statefulEventHandler: H,
     private val ioDispatcher: CoroutineDispatcher

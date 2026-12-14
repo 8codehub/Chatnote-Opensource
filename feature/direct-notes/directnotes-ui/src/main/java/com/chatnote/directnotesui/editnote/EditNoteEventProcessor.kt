@@ -10,7 +10,6 @@ import com.chatnote.directnotesui.editnote.EditNoteContract.EditNoteOneTimeEvent
 import com.chatnote.directnotesui.editnote.EditNoteContract.EditNoteOneTimeEvent.FailedOperation
 import com.chatnote.directnotesui.editnote.EditNoteContract.EditNoteOneTimeEvent.NoteUpdated
 import com.chatnote.directnotesui.editnote.EditNoteContract.EditNoteState
-import com.chatnote.directnotesui.editnote.EditNoteContract.MutableEditNoteState
 import javax.inject.Inject
 
 
@@ -22,8 +21,7 @@ class EditNoteStatefulEventHandler @Inject constructor(
 ) : StatefulEventHandler<
         EditNoteEvent,
         EditNoteOneTimeEvent,
-        EditNoteState,
-        MutableEditNoteState
+        EditNoteState
         >(
     EditNoteState()
 ) {
@@ -45,7 +43,7 @@ class EditNoteStatefulEventHandler @Inject constructor(
         editNoteContentValidator(content = content).onSuccess {
             saveEditedNote(noteId = noteId, content = content)
         }.onFailure {
-            updateUiState { inputError = mapperResultErrorToErrorId.map(it) }
+            mutateState { copy(inputError = mapperResultErrorToErrorId.map(it)) }
         }
     }
 
@@ -64,20 +62,16 @@ class EditNoteStatefulEventHandler @Inject constructor(
     }
 
     private fun onInputTextChangedEvent() {
-        updateUiState { inputError = null }
+        mutateState { copy(inputError = null) }
     }
 
     private suspend fun onLoadNoteEvent(noteId: Long) {
-        updateUiState { isLoading = true }
+        mutateState { copy(isLoading = true) }
         getNoteById(noteId = noteId).onSuccess {
-            updateUiState {
-                isLoading = false
-                note = it
-            }
+            mutateState { copy(isLoading = false, note = it) }
         }.onFailure {
-            updateUiState {
-                isLoading = false
-                inputError = mapperResultErrorToErrorId.map(from = it)
+            mutateState {
+                copy(isLoading = false, inputError = mapperResultErrorToErrorId.map(from = it))
             }
         }
     }

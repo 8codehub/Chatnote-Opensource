@@ -16,7 +16,6 @@ import com.chatnote.directnotesdomain.usecase.ObserveFolderUseCase
 import com.chatnote.directnotesui.directnoteslist.DirectNotesContract.DirectNotesEvent
 import com.chatnote.directnotesui.directnoteslist.DirectNotesContract.DirectNotesOneTimeEvent
 import com.chatnote.directnotesui.directnoteslist.DirectNotesContract.DirectNotesState
-import com.chatnote.directnotesui.directnoteslist.DirectNotesContract.MutableDirectNotesState
 import com.chatnote.directnotesui.model.UiNote
 import com.chatnote.directnotesui.model.UiNoteActionableContent
 import com.chatnote.directnotesui.model.UiNoteInteraction
@@ -38,7 +37,7 @@ class DirectNotesStatefulEventHandler @Inject constructor(
     private val actionableContentToUiNoteNoteActionableContent: Mapper<NoteActionableContent, UiNoteActionableContent>,
     private val actionTypeToSystemActionType: Mapper<UiNoteInteraction, SystemActionType>,
     private val systemActionTypeHandler: SystemActionTypeHandler
-) : StatefulEventHandler<DirectNotesEvent, DirectNotesOneTimeEvent, DirectNotesState, MutableDirectNotesState>(
+) : StatefulEventHandler<DirectNotesEvent, DirectNotesOneTimeEvent, DirectNotesState>(
     DirectNotesState()
 ) {
 
@@ -96,9 +95,8 @@ class DirectNotesStatefulEventHandler @Inject constructor(
 
     private suspend fun onLoadAllNotesEvent(folderId: Long) {
         observeNotes(folderId).onEach { notes ->
-            updateUiState {
-                this.notes = notesToUiNotes.mapList(from = notes)
-                this.emptyNotes = notes.isEmpty()
+            mutateState {
+                copy(notes = notesToUiNotes.mapList(from = notes), emptyNotes = notes.isEmpty())
             }
         }.catch {
             DirectNotesOneTimeEvent.FailedOperation(R.string.error_failed_to_load_notes)
@@ -109,7 +107,7 @@ class DirectNotesStatefulEventHandler @Inject constructor(
     private suspend fun onLoadFolderBasicInfoEvent(folderId: Long) {
         observeFolderUseCase(folderId).onEach { basicInfo ->
             if (basicInfo != null) {
-                updateUiStateWithFolderInfo(basicInfo)
+                applyFolderInfo(basicInfo)
             } else {
                 handleFolderNotFound()
             }
@@ -123,11 +121,9 @@ class DirectNotesStatefulEventHandler @Inject constructor(
             .processOneTimeEvent()
     }
 
-    private fun updateUiStateWithFolderInfo(basicInfo: FolderBaseInfo) {
-        updateUiState {
-            folderId = basicInfo.id
-            folderName = basicInfo.name
-            folderIconUri = basicInfo.iconUri
+    private fun applyFolderInfo(basicInfo: FolderBaseInfo) {
+        mutateState {
+            copy(folderId = basicInfo.id, folderName = basicInfo.name, folderIconUri = basicInfo.iconUri)
         }
     }
 
@@ -140,9 +136,7 @@ class DirectNotesStatefulEventHandler @Inject constructor(
                 createdAt = System.currentTimeMillis()
             )
             addNoteUseCase(it, newNote).onFailure { throwable ->
-                updateUiState {
-                    generalError = errorResultMapper.map(throwable)
-                }
+                mutateState { copy(generalError = errorResultMapper.map(throwable)) }
             }
         }
     }

@@ -1,10 +1,9 @@
 package com.chatnote.ui.folderlist
 
 import androidx.annotation.StringRes
-import com.chatnote.coreui.arch.ConvertibleState
-import com.chatnote.coreui.arch.MutableConvertibleState
 import com.chatnote.coreui.arch.UiEvent
 import com.chatnote.coreui.arch.UiOneTimeEvent
+import com.chatnote.coreui.arch.UiState
 import com.chatnote.domain.model.DefaultFolder
 import com.chatnote.domain.model.Onboarding
 import com.chatnote.ui.model.UiFolder
@@ -13,45 +12,14 @@ import chatnote.coreui.R as CR
 
 object FolderListContract {
 
-    // Immutable state
+    // UI state
     data class FolderListState(
         override val isLoading: Boolean = true,
         val folders: List<UiFolder> = emptyList(),
         val foldersCount: Int? = null,
         val errorMessage: String? = null,
         @StringRes override val generalError: Int = CR.string.general_error,
-    ) : ConvertibleState<FolderListState, MutableFolderListState> {
-
-        override fun toMutable(): MutableFolderListState {
-            return MutableFolderListState(
-                isLoading = isLoading,
-                folders = folders,
-                errorMessage = errorMessage,
-                foldersCount = foldersCount,
-                generalError = generalError
-            )
-        }
-    }
-
-    // Mutable state
-    class MutableFolderListState(
-        override var isLoading: Boolean = false,
-        var folders: List<UiFolder> = emptyList(),
-        var errorMessage: String? = null,
-        var foldersCount: Int? = null,
-        @StringRes override var generalError: Int = CR.string.general_error,
-    ) : MutableConvertibleState<FolderListState> {
-
-        override fun toImmutable(): FolderListState {
-            return FolderListState(
-                isLoading = isLoading,
-                folders = folders,
-                errorMessage = errorMessage,
-                foldersCount = foldersCount,
-                generalError = generalError
-            )
-        }
-    }
+    ) : UiState
 
     // UI Events
     sealed class FolderListEvent : UiEvent {

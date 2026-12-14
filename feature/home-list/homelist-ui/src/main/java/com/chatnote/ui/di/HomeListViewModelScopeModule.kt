@@ -4,12 +4,10 @@ import com.chatnote.coreui.arch.StatefulEventHandler
 import com.chatnote.ui.editor.FolderEditorContract.FolderEditorEvent
 import com.chatnote.ui.editor.FolderEditorContract.FolderEditorOneTimeEvent
 import com.chatnote.ui.editor.FolderEditorContract.FolderEditorState
-import com.chatnote.ui.editor.FolderEditorContract.MutableFolderEditorState
 import com.chatnote.ui.editor.FolderEditorStatefulEventHandler
 import com.chatnote.ui.folderlist.FolderListContract.FolderListEvent
 import com.chatnote.ui.folderlist.FolderListContract.FolderListOneTimeEvent
 import com.chatnote.ui.folderlist.FolderListContract.FolderListState
-import com.chatnote.ui.folderlist.FolderListContract.MutableFolderListState
 import com.chatnote.ui.folderlist.FolderListStatefulEventHandler
 import dagger.Binds
 import dagger.Module
@@ -26,8 +24,7 @@ internal abstract class HomeListViewModelScopeModule {
     ): StatefulEventHandler<
             FolderListEvent,
             FolderListOneTimeEvent,
-            FolderListState,
-            MutableFolderListState
+            FolderListState
             >
 
     @Binds
@@ -36,7 +33,6 @@ internal abstract class HomeListViewModelScopeModule {
     ): StatefulEventHandler<
             FolderEditorEvent,
             FolderEditorOneTimeEvent,
-            FolderEditorState,
-            MutableFolderEditorState
+            FolderEditorState
             >
 }

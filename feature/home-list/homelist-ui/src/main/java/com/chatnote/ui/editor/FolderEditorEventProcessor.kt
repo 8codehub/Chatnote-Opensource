@@ -11,7 +11,6 @@ import com.chatnote.navigation.NavigationRoute
 import com.chatnote.ui.editor.FolderEditorContract.FolderEditorEvent
 import com.chatnote.ui.editor.FolderEditorContract.FolderEditorOneTimeEvent
 import com.chatnote.ui.editor.FolderEditorContract.FolderEditorState
-import com.chatnote.ui.editor.FolderEditorContract.MutableFolderEditorState
 import com.chatnote.ui.provider.ImageUrlProvider
 import javax.inject.Inject
 
@@ -25,8 +24,7 @@ class FolderEditorStatefulEventHandler @Inject constructor(
 ) : StatefulEventHandler<
         FolderEditorEvent,
         FolderEditorOneTimeEvent,
-        FolderEditorState,
-        MutableFolderEditorState
+        FolderEditorState
         >(
     FolderEditorState()
 ) {
@@ -52,24 +50,25 @@ class FolderEditorStatefulEventHandler @Inject constructor(
     }
 
     private fun onInputTextChangedEvent() {
-        updateUiState { inputError = null }
+        mutateState { copy(inputError = null) }
     }
 
     private suspend fun onLoadFolderEvent(folderId: Long) {
-        updateUiState { isLoading = true }
+        mutateState { copy(isLoading = true) }
         getFolderById(folderId = folderId)
             .onSuccess { folder ->
-                updateUiState {
-                    isLoading = false
-                    this.folderId = folder.id
-                    folderName = folder.name
-                    folderIconUri = folder.iconUri
+                mutateState {
+                    copy(
+                        isLoading = false,
+                        folderId = folder.id,
+                        folderName = folder.name,
+                        folderIconUri = folder.iconUri
+                    )
                 }
             }
             .onFailure {
-                updateUiState {
-                    isLoading = false
-                    inputError = mapperResultErrorToErrorId.map(from = it)
+                mutateState {
+                    copy(isLoading = false, inputError = mapperResultErrorToErrorId.map(from = it))
                 }
             }
     }
@@ -79,9 +78,7 @@ class FolderEditorStatefulEventHandler @Inject constructor(
         iconUri: String
     ) {
 
-        updateUiState {
-            inputError = null
-        }
+        mutateState { copy(inputError = null) }
 
         newFolderNameValidator(folderName = name)
             .onSuccess {
@@ -94,25 +91,19 @@ class FolderEditorStatefulEventHandler @Inject constructor(
     }
 
     private fun onLoadFolderInitialStateEvent(isEditMode: Boolean) {
-        updateUiState {
-            title = if (isEditMode) (R.string.edit_details) else {
-                R.string.new_folder
-            }
-            isLoading = true
+        mutateState {
+            copy(
+                title = if (isEditMode) R.string.edit_details else R.string.new_folder,
+                isLoading = true
+            )
         }
         val icons = imageUrlProvider.getAllIcons().map { "file:///android_asset/icons/$it" }
-        updateUiState {
-            isLoading = false
-            this.icons = icons
-        }
+        mutateState { copy(isLoading = false, icons = icons) }
     }
 
 
     private fun handleInvalidResult(@StringRes errorStringId: Int) {
-        updateUiState {
-            inputError = errorStringId
-            isLoading = false
-        }
+        mutateState { copy(inputError = errorStringId, isLoading = false) }
     }
 
     private suspend fun handleValidFolderData(name: String, iconUri: String) {
@@ -126,9 +117,7 @@ class FolderEditorStatefulEventHandler @Inject constructor(
                 onAddOrUpdateFolderResultFailure(error = mapperResultErrorToErrorId.map(it))
             }
 
-        updateUiState {
-            isLoading = false
-        }
+        mutateState { copy(isLoading = false) }
 
     }
 

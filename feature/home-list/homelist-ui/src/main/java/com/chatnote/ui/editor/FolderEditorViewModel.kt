@@ -9,7 +9,6 @@ import com.chatnote.navigation.NavigationRoute
 import com.chatnote.ui.editor.FolderEditorContract.FolderEditorEvent
 import com.chatnote.ui.editor.FolderEditorContract.FolderEditorOneTimeEvent
 import com.chatnote.ui.editor.FolderEditorContract.FolderEditorState
-import com.chatnote.ui.editor.FolderEditorContract.MutableFolderEditorState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import javax.inject.Inject
@@ -21,19 +20,16 @@ class FolderEditorViewModel @Inject constructor(
     folderEditorStatefulEventHandler: StatefulEventHandler<
             FolderEditorEvent,
             FolderEditorOneTimeEvent,
-            FolderEditorState,
-            MutableFolderEditorState
+            FolderEditorState
             >
 ) : EventDrivenViewModel<
         FolderEditorState,
-        MutableFolderEditorState,
         FolderEditorEvent,
         FolderEditorOneTimeEvent,
         StatefulEventHandler<
                 FolderEditorEvent,
                 FolderEditorOneTimeEvent,
-                FolderEditorState,
-                MutableFolderEditorState
+                FolderEditorState
                 >
         >(statefulEventHandler = folderEditorStatefulEventHandler, ioDispatcher = dispatcher) {
 

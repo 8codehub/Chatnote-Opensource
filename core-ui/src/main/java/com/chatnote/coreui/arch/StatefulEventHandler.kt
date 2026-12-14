@@ -8,9 +8,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 
-abstract class StatefulEventHandler<E, O, S, M>(
+abstract class StatefulEventHandler<E, O, S : UiState>(
     initialState: S
-) where S : ConvertibleState<S, M>, M : MutableConvertibleState<S> {
+) {
 
     private val _state = MutableStateFlow(initialState)
     val state: StateFlow<S> = _state.asStateFlow()
@@ -21,10 +21,8 @@ abstract class StatefulEventHandler<E, O, S, M>(
 
     abstract suspend fun process(event: E, args: Any? = null)
 
-    protected fun updateUiState(update: M.() -> Unit) {
-        _state.update { currentState ->
-            currentState.toMutable().apply(update).toImmutable()
-        }
+    protected fun mutateState(reducer: S.() -> S) {
+        _state.update(reducer)
     }
 
     protected suspend fun O.processOneTimeEvent() {

@@ -1,16 +1,15 @@
 package com.chatnote.ui.editor
 
 import androidx.annotation.StringRes
-import com.chatnote.coreui.arch.ConvertibleState
-import com.chatnote.coreui.arch.MutableConvertibleState
 import com.chatnote.coreui.arch.UiEvent
 import com.chatnote.coreui.arch.UiOneTimeEvent
+import com.chatnote.coreui.arch.UiState
 import com.chatnote.navigation.NavigationRoute
 import chatnote.coreui.R as CR
 
 object FolderEditorContract {
 
-    // Immutable state
+    // UI state
     data class FolderEditorState(
         val folderId: Long? = null,
         val folderName: String? = null,
@@ -20,47 +19,7 @@ object FolderEditorContract {
         @StringRes val inputError: Int? = null,
         @StringRes val title: Int? = null,
         @StringRes override val generalError: Int = CR.string.general_error
-    ) : ConvertibleState<FolderEditorState, MutableFolderEditorState> {
-
-        override fun toMutable(): MutableFolderEditorState {
-            return MutableFolderEditorState(
-                folderId = folderId,
-                folderName = folderName,
-                folderIconUri = folderIconUri,
-                icons = icons,
-                isLoading = isLoading,
-                inputError = inputError,
-                title = title,
-                generalError = generalError
-            )
-        }
-    }
-
-    // Mutable state
-    class MutableFolderEditorState(
-        var folderId: Long? = null,
-        var folderName: String? = null,
-        var folderIconUri: String? = null,
-        var icons: List<String> = emptyList(),
-        override var isLoading: Boolean = false,
-        @StringRes var inputError: Int? = null,
-        @StringRes var title: Int? = null,
-        @StringRes override var generalError: Int = CR.string.general_error
-    ) : MutableConvertibleState<FolderEditorState> {
-
-        override fun toImmutable(): FolderEditorState {
-            return FolderEditorState(
-                folderId = folderId,
-                folderName = folderName,
-                folderIconUri = folderIconUri,
-                icons = icons,
-                isLoading = isLoading,
-                inputError = inputError,
-                title = title,
-                generalError = generalError
-            )
-        }
-    }
+    ) : UiState
 
     // UI Events
     sealed class FolderEditorEvent : UiEvent {

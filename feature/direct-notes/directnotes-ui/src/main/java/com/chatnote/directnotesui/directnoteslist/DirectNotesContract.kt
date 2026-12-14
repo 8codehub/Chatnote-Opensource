@@ -1,10 +1,9 @@
 package com.chatnote.directnotesui.directnoteslist
 
 import androidx.annotation.StringRes
-import com.chatnote.coreui.arch.ConvertibleState
-import com.chatnote.coreui.arch.MutableConvertibleState
 import com.chatnote.coreui.arch.UiEvent
 import com.chatnote.coreui.arch.UiOneTimeEvent
+import com.chatnote.coreui.arch.UiState
 import com.chatnote.directnotesui.model.UiNote
 import com.chatnote.directnotesui.model.UiNoteActionableContent
 import com.chatnote.directnotesui.model.UiNoteInteraction
@@ -13,7 +12,7 @@ import chatnote.coreui.R as CR
 
 object DirectNotesContract {
 
-    // Immutable State
+    // UI state
     data class DirectNotesState(
         val folderId: Long? = null,
         val folderName: String = "",
@@ -22,42 +21,7 @@ object DirectNotesContract {
         val emptyNotes: Boolean? = null,
         override val isLoading: Boolean = false,
         @StringRes override val generalError: Int = CR.string.general_error
-    ) : ConvertibleState<DirectNotesState, MutableDirectNotesState> {
-        override fun toMutable(): MutableDirectNotesState {
-            return MutableDirectNotesState(
-                folderId = folderId,
-                folderName = folderName,
-                folderIconUri = folderIconUri,
-                notes = notes,
-                isLoading = isLoading,
-                generalError = generalError,
-                emptyNotes = emptyNotes
-            )
-        }
-    }
-
-    // Mutable State
-    class MutableDirectNotesState(
-        var folderId: Long? = null,
-        var folderName: String = "",
-        var folderIconUri: String? = null,
-        var notes: List<UiNote> = emptyList(),
-        var emptyNotes: Boolean? = null,
-        override var isLoading: Boolean = false,
-        @StringRes override var generalError: Int = chatnote.coreui.R.string.general_error
-    ) : MutableConvertibleState<DirectNotesState> {
-        override fun toImmutable(): DirectNotesState {
-            return DirectNotesState(
-                folderId = folderId,
-                folderName = folderName,
-                folderIconUri = folderIconUri,
-                notes = notes,
-                isLoading = isLoading,
-                generalError = generalError,
-                emptyNotes = emptyNotes
-            )
-        }
-    }
+    ) : UiState
 
     // UI Events
     sealed class DirectNotesEvent : UiEvent {

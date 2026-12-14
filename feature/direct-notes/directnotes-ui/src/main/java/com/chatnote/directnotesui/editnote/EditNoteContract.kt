@@ -1,55 +1,23 @@
 package com.chatnote.directnotesui.editnote
 
 import androidx.annotation.StringRes
-import com.chatnote.coreui.arch.ConvertibleState
-import com.chatnote.coreui.arch.MutableConvertibleState
 import com.chatnote.coreui.arch.UiEvent
 import com.chatnote.coreui.arch.UiOneTimeEvent
+import com.chatnote.coreui.arch.UiState
 import com.chatnote.directnotesdomain.model.Note
 import com.chatnote.navigation.NavigationRoute
 import chatnote.coreui.R as CR
 
 object EditNoteContract {
 
-    // Immutable state
+    // UI state
     data class EditNoteState(
         val note: Note? = null,
         override val isLoading: Boolean = false,
         @StringRes val inputError: Int? = null,
         @StringRes val title: Int? = null,
         @StringRes override val generalError: Int = CR.string.general_error
-    ) : ConvertibleState<EditNoteState, MutableEditNoteState> {
-
-        override fun toMutable(): MutableEditNoteState {
-            return MutableEditNoteState(
-                note = note,
-                isLoading = isLoading,
-                inputError = inputError,
-                title = title,
-                generalError = generalError
-            )
-        }
-    }
-
-    // Mutable state
-    class MutableEditNoteState(
-        var note: Note? = null,
-        override var isLoading: Boolean = false,
-        @StringRes var inputError: Int? = null,
-        @StringRes var title: Int? = null,
-        @StringRes override var generalError: Int = CR.string.general_error
-    ) : MutableConvertibleState<EditNoteState> {
-
-        override fun toImmutable(): EditNoteState {
-            return EditNoteState(
-                note = note,
-                isLoading = isLoading,
-                inputError = inputError,
-                title = title,
-                generalError = generalError
-            )
-        }
-    }
+    ) : UiState
 
     // UI Events
     sealed class EditNoteEvent : UiEvent {
