@@ -1,69 +1,74 @@
-# ChatNote
+<h1 align="center">
+  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp" width="88" alt=""><br>
+  ChatNote
+</h1>
 
-Write a note the way you’d send a message. Each folder opens as a private thread, so a packing list, a train link, and a reminder can live together in **Travel**. ChatNote stores your notes locally on Android using Room.
+<p align="center">
+  <strong>Take notes like you send messages.</strong><br>
+  Organize notes into chat-style folders and keep them on your Android device.
+</p>
 
-**[NoteIt on Google Play](https://play.google.com/store/apps/details?id=com.chatnote)** · [My projects and updates at pub404.com](https://pub404.com) · [Screenshots](#screenshots) · [Build and run](#build-and-run) · [Architecture](#architecture)
+<p align="center">
+  <a href="#screenshots">Screenshots</a> &nbsp; · &nbsp;
+  <a href="#build-and-run">Build and run</a> &nbsp; · &nbsp;
+  <a href="#architecture">Architecture</a>
+</p>
+
+## Screenshots
 
 | Pinned folders | Chat-style notes | Custom icons |
 | :---: | :---: | :---: |
 | ![Travel pinned above the other seven folders](assets/screenshots/home.png) | ![Travel notes with a packing list and train link](assets/screenshots/notes.png) | ![Creating a Film club folder with a clapperboard icon](assets/screenshots/new-folder.png) |
 
-## From ChatNote to NoteIt
+### Organize folders
 
-I built [NoteIt](https://play.google.com/store/apps/details?id=com.chatnote) on top of ChatNote and added many more features. That gave me a practical test of the architecture. The boundaries between the UI, business logic, and storage held up as the app grew. I made only a few changes to the foundation and spent most of my time building and integrating new features.
-
-This repository contains the open-source ChatNote project. The screenshots below show what you can build from this code.
-
-## Screenshots
-
-**Swipe left on a folder** to edit it, pin or unpin it, or delete it. **Long-press a note** to copy, edit, share, or delete it. When a note contains a link, email address, or phone number, the menu offers actions for that specific item.
-
-<details>
-<summary><strong>Organize folders</strong></summary>
+Swipe left on a folder to edit it, pin or unpin it, or delete it.
 
 | Start a folder | Swipe for actions | Change the icon |
 | :---: | :---: | :---: |
 | ![Empty Sketchbook folder ready for a first note](assets/screenshots/empty.png) | ![Edit, pin and delete controls for Work](assets/screenshots/swipe.png) | ![Travel folder name and icon picker in dark mode](assets/screenshots/edit-folder.png) |
 
-</details>
+### Open links and use contact details
 
-<details>
-<summary><strong>Open links and use contact details</strong></summary>
+Long-press a note to copy, edit, share, or delete it. ChatNote also detects links, email addresses, and phone numbers so you can act on them directly.
 
 | Work notes | Open a link | Use contact details |
 | :---: | :---: | :---: |
 | ![Work notes with sample contact details and a project link](assets/screenshots/work.png) | ![Long-press menu with open and copy actions for pub404.com](assets/screenshots/actions.png) | ![Call, text, copy and email actions for sample contact details](assets/screenshots/contact.png) |
 
-</details>
-
-<details>
-<summary><strong>Write, edit, and delete notes</strong></summary>
+### Write, edit, and delete notes
 
 | Write a note | Edit the text | Confirm deletion |
 | :---: | :---: | :---: |
 | ![Drafting a reminder in Travel with the keyboard open](assets/screenshots/compose.png) | ![Editing a note about publishing screenshots to pub404.com](assets/screenshots/editor.png) | ![Confirmation dialog before deleting a note](assets/screenshots/delete-note.png) |
 
-</details>
-
-<details>
-<summary><strong>Explore dark mode</strong></summary>
+### Dark mode
 
 | Folders | Travel notes | Note actions |
 | :---: | :---: | :---: |
 | ![Folder previews in dark mode](assets/screenshots/dark-home.png) | ![Travel conversation in dark mode](assets/screenshots/dark-notes.png) | ![Dark mode menu for a note containing a link](assets/screenshots/dark-actions.png) |
 
-</details>
-
-<details>
-<summary><strong>Manage pins, validation, and folder deletion</strong></summary>
+### Folder controls and confirmations
 
 | Unpin a folder | Check the name | Confirm deletion |
 | :---: | :---: | :---: |
 | ![Active pin control for Travel](assets/screenshots/unpin.png) | ![Validation message for an empty folder name](assets/screenshots/validation.png) | ![Warning before deleting the Sketchbook folder](assets/screenshots/delete-folder.png) |
 
-</details>
+These 18 screenshots show ChatNote running on an Android 14 emulator with sample data.
 
-Captured on an Android 14 emulator with sample data. Select any screenshot to view it at full size.
+### Earlier promotional artwork
+
+These three designs show the original chat-inspired concept. The current Android app uses folders in place of chats.
+
+| Chat list | Message thread | Icon picker |
+| :---: | :---: | :---: |
+| ![Original chat list with colorful icons](assets/1.png) | ![Early message thread with a gift idea](assets/2.png) | ![Original icon picker with a heart selected](assets/3.png) |
+
+## From ChatNote to NoteIt
+
+I built **NoteIt** on top of ChatNote. Keeping the UI, business logic, and storage separate meant I could add new features with only a few changes to the underlying architecture. Most of my time went into building and integrating those features.
+
+[Get NoteIt on Google Play ↗](https://play.google.com/store/apps/details?id=com.chatnote)
 
 ## Build and run
 
@@ -106,7 +111,11 @@ mutateState { copy(isLoading = true) }
 
 ## Contributing
 
-Issues and pull requests are welcome. For UI changes, include a screenshot and the steps to reproduce the behavior. You can find more of my projects and development updates at [pub404.com](https://pub404.com).
+Issues and pull requests are welcome. For UI changes, include a screenshot and the steps to reproduce the behavior.
+
+## More projects
+
+I share my other projects and development updates at [pub404.com ↗](https://pub404.com).
 
 ## License
 
